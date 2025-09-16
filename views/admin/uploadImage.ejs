@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Image</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <h1>Upload Image</h1>
+    <% if (typeof msg !== 'undefined') { %>
+        <p><%= msg %></p>
+    <% } %>
+    <form action="/admin/uploadImage" method="POST" enctype="multipart/form-data">
+        <input type="file" name="image" accept="image/*" required>
+        <button type="submit">Upload</button>
+    </form>
+    <% if (typeof file !== 'undefined') { %>
+        <img src="/<%= file %>" alt="Uploaded Image">
+    <% } %>
+</body>
+</html>

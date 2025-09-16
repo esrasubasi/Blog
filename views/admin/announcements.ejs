@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Announcements</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <h1>Manage Announcements</h1>
+    <ul>
+        <% announcements.forEach(announcement => { %>
+            <li><%= announcement.title %> <form action="/admin/deleteAnnouncement/<%= announcement._id %>" method="POST" style="display:inline;"><button type="submit">Delete</button></form></li>
+        <% }) %>
+    </ul>
+    <a href="/admin/addAnnouncement">Add Announcement</a>
+</body>
+</html>
